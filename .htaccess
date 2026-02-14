@@ -1,0 +1,47 @@
+RewriteEngine On
+
+# =========================
+# SECURITY BASIC
+# =========================
+
+Options -Indexes
+ServerSignature Off
+
+# Protect sensitive files
+<FilesMatch "\.(htaccess|htpasswd|env|sql|bat|md|log|ini|json)$">
+    Require all denied
+</FilesMatch>
+
+# =========================
+# SECURITY HEADERS
+# =========================
+<IfModule mod_headers.c>
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# =========================
+# ERROR PAGES
+# =========================
+ErrorDocument 403 /403.html
+ErrorDocument 404 /404.html
+ErrorDocument 500 /500.html
+
+# =========================
+# COMPRESSION
+# =========================
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css application/javascript
+</IfModule>
+
+# =========================
+# CACHE
+# =========================
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>

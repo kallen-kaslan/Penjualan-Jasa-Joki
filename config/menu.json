@@ -1,0 +1,74 @@
+{
+  "admin": [
+    {
+      "title": "Dashboard",
+      "icon": "fa-tachometer-alt",
+      "url": "/sistem-joki/admin/index.php",
+      "active": ["index.php"]
+    },
+    {
+      "title": "Kelola Penjoki",
+      "icon": "fa-users",
+      "url": "/sistem-joki/admin/penjoki.php",
+      "active": ["penjoki.php"]
+    },
+    {
+      "title": "Kelola Pemesanan",
+      "icon": "fa-shopping-cart",
+      "url": "/sistem-joki/admin/pemesanan.php",
+      "active": ["pemesanan.php"]
+    },
+    {
+      "title": "Validasi Pembayaran",
+      "icon": "fa-money-check-alt",
+      "url": "/sistem-joki/admin/pembayaran.php",
+      "active": ["pembayaran.php"]
+    },
+    {
+      "title": "Laporan & Statistik",
+      "icon": "fa-chart-line",
+      "url": "/sistem-joki/admin/laporan.php",
+      "active": ["laporan.php", "export-excel.php", "export-pdf.php"]
+    },
+    {
+      "title": "Notifikasi",
+      "icon": "fa-bell",
+      "url": "/sistem-joki/admin/notifikasi.php",
+      "active": ["notifikasi.php"],
+      "badge": "notif_count"
+    }
+  ],
+  "user": [
+    {
+      "title": "Dashboard",
+      "icon": "fa-home",
+      "url": "/sistem-joki/user/index.php",
+      "active": ["index.php"]
+    },
+    {
+      "title": "Cari Penjoki",
+      "icon": "fa-search",
+      "url": "/sistem-joki/user/penjoki.php",
+      "active": ["penjoki.php"]
+    },
+    {
+      "title": "Pesanan Saya",
+      "icon": "fa-list-alt",
+      "url": "/sistem-joki/user/pesanan.php",
+      "active": ["pesanan.php"]
+    },
+    {
+      "title": "Buat Pesanan",
+      "icon": "fa-plus-circle",
+      "url": "/sistem-joki/user/pesan.php",
+      "active": ["pesan.php"]
+    },
+    {
+      "title": "Notifikasi",
+      "icon": "fa-bell",
+      "url": "/sistem-joki/user/notifikasi.php",
+      "active": ["notifikasi.php"],
+      "badge": "notif_count"
+    }
+  ]
+}

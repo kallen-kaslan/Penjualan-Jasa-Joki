@@ -1,0 +1,14 @@
+# Matikan eksekusi PHP (TAPI BUKAN UPLOAD)
+php_flag engine off
+RemoveHandler .php .phtml .php3
+RemoveType .php .phtml .php3
+
+# Blok file PHP kalau dipaksa diakses
+<FilesMatch "\.(php|phtml|php3)$">
+    Require all denied
+</FilesMatch>
+
+# Izinkan file umum (upload normal)
+<FilesMatch "\.(jpg|jpeg|png|gif|pdf|zip|rar)$">
+    Require all granted
+</FilesMatch>
