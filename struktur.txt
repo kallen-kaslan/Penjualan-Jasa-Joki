@@ -1,0 +1,112 @@
+Folder PATH listing
+Volume serial number is 2B91-4370
+C:.
+|   .env
+|   .gitignore
+|   .htaccess
+|   composer.json
+|   index.php
+|   login.php
+|   logout.php
+|   README.md
+|   register.php
+|   setup.bat
+|   sistem_penjoki.sql
+|   struktur.txt
+|   
++---admin
+|       activity_log.php
+|       export-excel.php
+|       export-pdf.php
+|       index.php
+|       kirim-penawaran.php
+|       komplain.php
+|       laporan.php
+|       notifikasi.php
+|       pembayaran.php
+|       pemesanan.php
+|       penawaran.php
+|       penjoki.php
+|       qris_payment.php
+|       
++---ajax
+|       admin_payment_action.php
+|       complaint_chat.php
+|       confirm_payment.php
+|       payment_status.php
+|       
++---assets
+|   \---default
+|       +---css
+|       |       style.css
+|       |       
+|       +---images
+|       \---js
++---config
+|       database.php
+|       menu.json
+|       
++---lib
+|       auth.php
+|       csrf.php
+|       functions.php
+|       
++---pembayaran
+|       upload.php
+|       validasi.php
+|       
++---penjoki
+|       detail.php
+|       list.php
+|       
++---public
+|   \---assets
+|       \---qris
++---uploads
+|   |   .htaccess
+|   |   
+|   +---bukti_bayar
+|   |       697782ae4ed18_1769439918.png
+|   |       6977869d5c840_1769440925.jpg
+|   |       69780ece77065_1769475790.jpeg
+|   |       69785de984c5e_1769496041.png
+|   |       697867b6b17fb_1769498550.png
+|   |       6978701742f3d_1769500695.jpg
+|   |       6978f426bddcc_1769534502.png
+|   |       6979b94a09d40_1769584970.png
+|   |       699019f3d1cda_1771051507.jpg
+|   |       
+|   +---foto_penjoki
+|   |       6977794e485df_1769437518.jpg
+|   |       69777e42779ca_1769438786.png
+|   |       6979b68a53d0a_1769584266.png
+|   |       
+|   \---hasil_joki
+|           697786f5a2c72_1769441013.png
+|           69780fa4ea776_1769476004.jpeg
+|           69785e9e235f1_1769496222.png
+|           6978680509eee_1769498629.jpeg
+|           6979b9e1190d3_1769585121.jpg
+|           
++---user
+|       checkout.php
+|       index.php
+|       komplain.php
+|       notifikasi.php
+|       penjoki.php
+|       pesan.php
+|       pesanan.php
+|       rating.php
+|       repeat_order.php
+|       
+\---views
+    \---default
+            admin_content.php
+            breadcrumb.php
+            footer.php
+            header.php
+            lower_block.php
+            sidebar.php
+            topnav.php
+            upper_block.php
+            

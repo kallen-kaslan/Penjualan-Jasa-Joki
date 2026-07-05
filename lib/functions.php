@@ -205,11 +205,22 @@ function deleteFile($filePath) {
  */
 function getStatusBadge($status) {
     $badges = [
-        'MENUNGGU' => 'badge-warning',
-        'DEAL' => 'badge-info',
-        'PROSES' => 'badge-primary',
-        'SELESAI' => 'badge-success',
-        'BATAL' => 'badge-danger'
+        // Order statuses
+        'MENUNGGU'        => 'badge-warning',
+        'DEAL'            => 'badge-info',
+        'PROSES'          => 'badge-primary',
+        'SELESAI'         => 'badge-success',
+        'BATAL'           => 'badge-danger',
+        // Payment QRIS statuses
+        'PENDING'         => 'badge-warning',
+        'PENDING_CONFIRM' => 'badge-info',
+        'PAID'            => 'badge-success',
+        'REJECTED'        => 'badge-danger',
+        'EXPIRED'         => 'badge-secondary',
+        // Complaint statuses
+        'OPEN'            => 'badge-danger',
+        'PROCESS'         => 'badge-warning',
+        'CLOSED'          => 'badge-success',
     ];
     return $badges[$status] ?? 'badge-secondary';
 }
@@ -344,5 +355,49 @@ function getTimeDifference($datetime) {
         'now' => $now,
         'datetime' => $datetime
     ];
+}
+
+/**
+ * Log aktivitas user/admin
+ * @param int|null $user_id
+ * @param string   $role   'admin'|'user'|'guest'
+ * @param string   $action Kategori aksi (login, register, create_order, dll)
+ * @param string   $description Deskripsi detail
+ */
+function addLog($user_id, $role, $action, $description = '') {
+    $ip = $_SERVER['HTTP_X_FORWARDED_FOR']
+          ?? $_SERVER['REMOTE_ADDR']
+          ?? '0.0.0.0';
+    $ip = substr($ip, 0, 45); // max length
+    $sql = "INSERT INTO activity_logs (user_id, role, action, description, ip_address, created_at)
+            VALUES (?, ?, ?, ?, ?, NOW())";
+    try {
+        insert($sql, [$user_id, $role, $action, $description, $ip]);
+    } catch (Exception $e) {
+        // Log gagal tidak boleh crash aplikasi
+    }
+}
+
+/**
+ * Generate kode invoice unik: INV-YYYYMMDD-XXXXXXXX
+ */
+function generateInvoiceCode() {
+    return 'INV-' . date('Ymd') . '-' . strtoupper(substr(uniqid(), -8));
+}
+
+/**
+ * Generate kode unik 3-digit (100-999) yang belum dipakai pada hari ini
+ */
+function generateUniqueCode() {
+    // Coba hingga 10x untuk dapat angka yang belum terpakai
+    for ($i = 0; $i < 10; $i++) {
+        $code = rand(100, 999);
+        $existing = fetchOne(
+            "SELECT id FROM payments WHERE unique_code = ? AND DATE(created_at) = CURDATE()",
+            [$code]
+        );
+        if (!$existing) return $code;
+    }
+    return rand(100, 999); // fallback
 }
 ?>

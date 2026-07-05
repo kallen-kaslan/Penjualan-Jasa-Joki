@@ -34,6 +34,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 'success'
             );
             
+            // Log
+            addLog(getUserId(), 'admin', 'payment_approve', "Validasi pembayaran manual pesanan #{$pesanan_id}");
+            
             redirect('/sistem-joki/admin/pembayaran.php', 'Pembayaran berhasil divalidasi', 'success');
         } elseif ($action === 'reject') {
             $alasan = clean($_POST['alasan'] ?? 'Bukti pembayaran tidak valid');
@@ -48,6 +51,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 "Pembayaran pesanan #$pesanan_id ditolak. Alasan: $alasan. Silakan upload ulang bukti pembayaran yang valid.", 
                 'danger'
             );
+            
+            // Log
+            addLog(getUserId(), 'admin', 'payment_reject', "Tolak pembayaran manual pesanan #{$pesanan_id}. Alasan: {$alasan}");
             
             redirect('/sistem-joki/admin/pembayaran.php', 'Pembayaran ditolak', 'warning');
         }

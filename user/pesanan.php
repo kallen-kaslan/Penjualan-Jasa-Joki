@@ -168,10 +168,17 @@ include __DIR__ . '/../views/default/header.php';
                                         </ul>
                                         <p class="mb-0">Silakan lanjutkan pembayaran untuk memulai pengerjaan.</p>
                                     </div>
+                                    <!-- Tombol QRIS Payment -->
+                                    <a href="/sistem-joki/user/checkout.php?order_id=<?= $pesanan['id'] ?>" class="btn btn-primary btn-lg">
+                                        <i class="fas fa-qrcode"></i> Bayar via QRIS
+                                    </a>
                                     <a href="/sistem-joki/pembayaran/upload.php?id=<?= $pesanan['id'] ?>" class="btn btn-warning btn-lg">
-                                        <i class="fas fa-upload"></i> Upload Bukti Pembayaran
+                                        <i class="fas fa-upload"></i> Upload Bukti Manual
                                     </a>
                                 <?php elseif ($pesanan['status_pembayaran'] === 'MENUNGGU'): ?>
+                                    <a href="/sistem-joki/user/checkout.php?order_id=<?= $pesanan['id'] ?>" class="btn btn-primary">
+                                        <i class="fas fa-qrcode"></i> Bayar via QRIS
+                                    </a>
                                     <a href="/sistem-joki/pembayaran/upload.php?id=<?= $pesanan['id'] ?>" class="btn btn-warning">
                                         <i class="fas fa-upload"></i> Upload Bukti Bayar
                                     </a>
@@ -195,6 +202,23 @@ include __DIR__ . '/../views/default/header.php';
                                     <button class="btn btn-primary" data-toggle="modal" data-target="#modalRating">
                                         <i class="fas fa-star"></i> Beri Rating
                                     </button>
+                                <?php endif; ?>
+
+                                <!-- Repeat Order -->
+                                <form method="POST" action="/sistem-joki/user/repeat_order.php" class="d-inline">
+                                    <?= csrfField() ?>
+                                    <input type="hidden" name="parent_order_id" value="<?= $pesanan['id'] ?>">
+                                    <button type="submit" class="btn btn-warning"
+                                            onclick="return confirm('Buat order baru dengan data yang sama?')">
+                                        <i class="fas fa-redo"></i> Ulangi Order
+                                    </button>
+                                </form>
+
+                                <!-- Komplain -->
+                                <?php if ($pesanan['status_pengerjaan'] !== 'MENUNGGU'): ?>
+                                <a href="/sistem-joki/user/komplain.php" class="btn btn-danger">
+                                    <i class="fas fa-exclamation-circle"></i> Ajukan Komplain
+                                </a>
                                 <?php endif; ?>
                             </div>
                         </div>
@@ -339,6 +363,15 @@ include __DIR__ . '/../views/default/header.php';
                                                    class="btn btn-sm btn-info">
                                                     <i class="fas fa-eye"></i> Detail
                                                 </a>
+                                                <!-- Repeat Order -->
+                                                <form method="POST" action="/sistem-joki/user/repeat_order.php" class="d-inline">
+                                                    <?= csrfField() ?>
+                                                    <input type="hidden" name="parent_order_id" value="<?= $p['id'] ?>">
+                                                    <button type="submit" class="btn btn-sm btn-warning"
+                                                            onclick="return confirm('Ulangi order ini? Order baru akan dibuat dengan data yang sama.')">
+                                                        <i class="fas fa-redo"></i> Ulangi
+                                                    </button>
+                                                </form>
                                             </td>
                                         </tr>
                                     <?php endforeach; ?>

@@ -56,6 +56,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 
                 $pesananId = insert($sql, [$userId, $penjoki_id, $game, $detail_tugas, $kontak]);
                 
+                // Log aktivitas
+                addLog($userId, 'user', 'create_order', "Buat pesanan #{$pesananId} game: {$game} penjoki: {$penjoki['nama']}");
+                
                 // Buat notifikasi untuk admin
                 $adminId = fetchOne("SELECT id FROM users WHERE role = 'admin' LIMIT 1")['id'];
                 createNotification(
@@ -70,6 +73,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['penjoki_nama'] = $penjoki['nama'];
                 
                 redirect('/sistem-joki/user/pesanan.php?id=' . $pesananId, 'Pesanan berhasil dibuat! Silakan hubungi admin via WhatsApp untuk diskusi harga.', 'success');
+
             } catch (Exception $e) {
                 $_SESSION['error'] = 'Gagal membuat pesanan: ' . $e->getMessage();
             }

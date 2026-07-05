@@ -25,6 +25,24 @@
       "active": ["pembayaran.php"]
     },
     {
+      "title": "QRIS Payment",
+      "icon": "fa-qrcode",
+      "url": "/sistem-joki/admin/qris_payment.php",
+      "active": ["qris_payment.php"]
+    },
+    {
+      "title": "Kelola Komplain",
+      "icon": "fa-comments",
+      "url": "/sistem-joki/admin/komplain.php",
+      "active": ["komplain.php"]
+    },
+    {
+      "title": "Activity Log",
+      "icon": "fa-history",
+      "url": "/sistem-joki/admin/activity_log.php",
+      "active": ["activity_log.php"]
+    },
+    {
       "title": "Laporan & Statistik",
       "icon": "fa-chart-line",
       "url": "/sistem-joki/admin/laporan.php",
@@ -62,6 +80,12 @@
       "icon": "fa-plus-circle",
       "url": "/sistem-joki/user/pesan.php",
       "active": ["pesan.php"]
+    },
+    {
+      "title": "Komplain",
+      "icon": "fa-comments",
+      "url": "/sistem-joki/user/komplain.php",
+      "active": ["komplain.php"]
     },
     {
       "title": "Notifikasi",

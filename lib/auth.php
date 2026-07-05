@@ -104,10 +104,15 @@ function login($username, $password) {
     // Regenerate session ID untuk keamanan
     session_regenerate_id(true);
     
+    // Catat log aktivitas
+    if (function_exists('addLog')) {
+        addLog($user['id'], $user['role'], 'login', 'Login berhasil: ' . $user['username']);
+    }
+    
     return [
         'success' => true, 
         'message' => 'Login berhasil',
-        'role' => $user['role']
+        'role'    => $user['role']
     ];
 }
 
@@ -149,7 +154,12 @@ function register($username, $email, $password, $no_wa = null) {
     try {
         $sql = "INSERT INTO users (username, email, password, no_wa, role) 
                 VALUES (?, ?, ?, ?, 'user')";
-        insert($sql, [$username, $email, $hashedPassword, $no_wa]);
+        $newId = insert($sql, [$username, $email, $hashedPassword, $no_wa]);
+        
+        // Catat log aktivitas
+        if (function_exists('addLog')) {
+            addLog($newId, 'user', 'register', 'Registrasi akun baru: ' . $username);
+        }
         
         return ['success' => true, 'message' => 'Registrasi berhasil. Silakan login'];
     } catch (Exception $e) {
